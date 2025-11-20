@@ -11,21 +11,25 @@
 
 <script setup lang="ts">
 import hljs from 'highlight.js';
-import markdownit from 'markdown-it';
-import type { MarkdownIt, Token } from 'markdown-it';
+import markdownIt from 'markdown-it';
+import type MarkdownIt from 'markdown-it';
 import { Fragment, type VNode, computed, h, nextTick, onMounted, ref, useSlots, watch } from 'vue';
 import CodeBlock from './CodeBlock.vue';
 import { MDCardService } from './MDCardService';
 import { type CodeBlockSlot, defaultTypingConfig, mdCardProps } from './mdCard.types';
 import { tokensToAst, htmlToVNode, type ASTNode, isValidTagName } from './MDCardParser';
 
+// Token type from markdown-it
+type Token = any;
+
 const mdCardService = new MDCardService();
+// @ts-ignore
 const props = defineProps(mdCardProps);
 const emit = defineEmits(['afterMdtInit', 'typingStart', 'typing', 'typingEnd']);
 const slots = useSlots();
 let timer: ReturnType<typeof setTimeout> | null = null
 
-const mdt: MarkdownIt = markdownit({
+const mdt: MarkdownIt = markdownIt({
   breaks: true,
   linkify: true,
   html: true,
@@ -130,7 +134,7 @@ const processToken = (token: Token): VNode => {
   }
 
   if (token.type === 'softbreak') {
-    return mdt.options.breaks ? h('br') : '\n';
+    return mdt.options.breaks ? h('br') : ('\n' as any);
   }
 
   if (token.type === 'html_block' || token.type === 'html_inline') {

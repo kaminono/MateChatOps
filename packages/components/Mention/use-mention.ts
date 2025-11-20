@@ -169,7 +169,7 @@ export function useMention(props: MentionProps, emits: (event: string, ...args: 
 
       if (inputEl) {
         inputEl.addEventListener('input', onInput);
-        inputEl.addEventListener('keydown', onKeyDown);
+        inputEl.addEventListener('keydown', onKeyDown as EventListener);
       }
     }
     document.addEventListener('click', onDocumentClick);
@@ -184,7 +184,7 @@ export function useMention(props: MentionProps, emits: (event: string, ...args: 
   onBeforeUnmount(() => {
     emitModelValue(false);
     inputEl?.removeEventListener('input', onInput);
-    inputEl?.removeEventListener('keydown', onKeyDown);
+    inputEl?.removeEventListener('keydown', onKeyDown as EventListener);
     document.removeEventListener('click', onDocumentClick);
     typeof window !== 'undefined' && window.removeEventListener('scroll', scrollCallback, true);
     unobserveOrigin();

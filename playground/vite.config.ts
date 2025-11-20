@@ -7,6 +7,7 @@ console.log(path.resolve(__dirname, '../packages/components/dist'))
 
 // https://vite.dev/config/
 export default defineConfig({
+  // @ts-ignore
   plugins: [vue(), vueJsx()],
   resolve: {
     alias: {

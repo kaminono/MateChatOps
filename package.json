@@ -49,6 +49,7 @@
     "@intlify/unplugin-vue-i18n": "^6.0.5",
     "@matechat/ng-demo": "workspace:~",
     "@tsconfig/node22": "^22.0.0",
+    "@types/lodash-es": "^4.17.12",
     "@types/markdown-it": "^14.1.2",
     "@types/node": "^22.9.3",
     "@vitejs/plugin-vue": "^5.2.1",
